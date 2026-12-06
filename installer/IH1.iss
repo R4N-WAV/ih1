@@ -5,7 +5,7 @@
 ; VST3 host scans (FL Studio, Cubase, ...). The standalone app is optional.
 
 #ifndef AppVersion
-  #define AppVersion "0.6.0"
+  #define AppVersion "1.0.0"
 #endif
 #ifndef TestRound
   #define TestRound "6"
@@ -18,7 +18,7 @@
 AppId={{7B3E8C51-6A0D-4E7F-9B1C-1A2D3E4F5061}
 AppName=IH1
 AppVersion={#AppVersion}
-AppVerName=IH1 {#AppVersion} (test build, round {#TestRound})
+AppVerName=IH1 {#AppVersion}
 AppPublisher=R4N-WAV
 DefaultDirName={autopf}\IH1
 DisableDirPage=no

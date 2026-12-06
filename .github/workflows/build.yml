@@ -3,9 +3,14 @@ name: build
 on:
   push:
     branches: ["**"]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
-
+    inputs:
+      release:
+        description: "Version to publish as a release (e.g. 1.0.1); leave empty to only build"
+        required: false
+        default: ""
 env:
   PLUGINVAL_VERSION: v1.0.4
 
@@ -127,6 +132,20 @@ jobs:
           $entries = [System.IO.Compression.ZipFile]::OpenRead("$PWD\dist\$name.zip").Entries | ForEach-Object { $_.FullName }
           Write-Host "ZIP entries: $entries"
           if ($entries.Count -ne 2) { exit 1 }
+      - name: Portable VST3 zip and the files for the publish job
+        shell: pwsh
+        run: |
+          $ver = (Select-String -Path CMakeLists.txt -Pattern 'project\(IH1 VERSION ([0-9.]+)').Matches[0].Groups[1].Value
+          New-Item -ItemType Directory -Force release | Out-Null
+          Compress-Archive -Force -Path stage\VST3\IH1.vst3 -DestinationPath release\IH1-VST3-Windows.zip
+          Copy-Item -Force "dist\IH1-Setup-$ver.exe" release\IH1-Setup-Windows.exe
+          Get-ChildItem release | Select-Object Name, Length | Format-Table -AutoSize
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-windows
+          path: release/*
+          if-no-files-found: error
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -149,3 +168,42 @@ jobs:
         with:
           name: IH1-windows-pdb
           path: build/pdb/**/*.pdb
+
+  # Publishes an immutable GitHub release vX.Y.Z from any branch, when asked to by one of:
+  #   a pushed tag (git tag v1.0.1 && git push origin v1.0.1), Run workflow with release = 1.0.1,
+  #   or .github/r4n/release.json {"version": "1.0.1"} committed on the branch (published once).
+  # The version must equal project(IH1 VERSION ...). Ordinary branch pushes still build and test, but publish nothing.
+  # The release carries r4n-manifest.json, which the R4N Launcher uses to install, verify and repair this build.
+  publish:
+    needs: [windows]
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: publish-${{ github.ref }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get the Windows build
+        uses: actions/download-artifact@v4
+        with:
+          name: release-windows
+          path: build-out
+
+      - name: Publish (draft, verify the uploads, then publish)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ inputs.release }}
+          PRODUCT_ID: r4n.ih1
+          DISPLAY_NAME: IH1
+          DESCRIPTION: "Multi-effect built around a commit workflow: shape an effect while it plays, commit it into an immutable chain, reorder or delete but never edit."
+          CATEGORY: Effect
+          FAMILY: inno
+          UNINSTALL_KEY: "{7B3E8C51-6A0D-4E7F-9B1C-1A2D3E4F5061}_is1"
+          BUNDLE_NAME: IH1.vst3
+          SETUP: build-out/IH1-Setup-Windows.exe
+          ZIP: build-out/IH1-VST3-Windows.zip
+          VERSION_FILE: CMakeLists.txt
+          VERSION_REGEX: 'project\(IH1 VERSION ([0-9][0-9A-Za-z.-]*)'
+        run: bash .github/r4n/publish.sh
