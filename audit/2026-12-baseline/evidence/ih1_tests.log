@@ -1,0 +1,195 @@
+[doctest] doctest version is "2.4.11"
+[doctest] run with "--help" for options
+===============================================================================
+/home/user/R4N_Audit/src/ih1/tests/test_dsp.cpp:67:
+TEST CASE:  ADAA + 2x oversampling suppresses aliasing (KADAL KNW-MCXD9ZQP83 conditions)
+
+/home/user/R4N_Audit/src/ih1/tests/test_dsp.cpp:89: MESSAGE: naive alias -25.95 dBc, ADAA+2x -78.3943 dBc
+
+===============================================================================
+/home/user/R4N_Audit/src/ih1/tests/test_fx_batchB.cpp:72:
+TEST CASE:  Flanger and Phaser carve deep moving notches into noise
+
+/home/user/R4N_Audit/src/ih1/tests/test_fx_batchB.cpp:87: MESSAGE: 0x558e447ee16d notch depth 19.3264 dB
+  logged: id := 0x558e447ee16d
+
+/home/user/R4N_Audit/src/ih1/tests/test_fx_batchB.cpp:87: MESSAGE: 0x558e447eddaf notch depth 17.6125 dB
+  logged: id := 0x558e447eddaf
+
+===============================================================================
+/home/user/R4N_Audit/src/ih1/tests/test_fx_batchB.cpp:92:
+TEST CASE:  Vibrato swings pitch by about the set depth in cents
+
+/home/user/R4N_Audit/src/ih1/tests/test_fx_batchB.cpp:105: MESSAGE: vibrato peak deviation 49.9983 cents
+
+===============================================================================
+/home/user/R4N_Audit/src/ih1/tests/test_fx_batchB.cpp:172:
+TEST CASE:  De-esser reduces the sibilant band only; Transient shaper emphasises attacks
+
+/home/user/R4N_Audit/src/ih1/tests/test_fx_batchB.cpp:191: MESSAGE: transient attack 15.9694 dB, tail 1.57006 dB
+
+===============================================================================
+/home/user/R4N_Audit/src/ih1/tests/test_fx_batchB.cpp:219:
+TEST CASE:  Shimmer's tail climbs an octave above the input
+
+/home/user/R4N_Audit/src/ih1/tests/test_fx_batchB.cpp:228: MESSAGE: tail 1 kHz 47.7977 dB vs 500 Hz 31.7641
+
+===============================================================================
+/home/user/R4N_Audit/src/ih1/tests/test_fx_batchB.cpp:233:
+TEST CASE:  Pitch correction pulls a slightly sharp A4 onto 440 Hz
+
+/home/user/R4N_Audit/src/ih1/tests/test_fx_batchB.cpp:245: MESSAGE: corrected fundamental 439.453 Hz
+
+===============================================================================
+/home/user/R4N_Audit/src/ih1/tests/test_fx_batchB.cpp:263:
+TEST CASE:  Frequency shifter moves every component by Hz with the other sideband suppressed
+
+/home/user/R4N_Audit/src/ih1/tests/test_fx_batchB.cpp:270: MESSAGE: 1100 Hz 67.9874 dB, 900 Hz 18.9854 dB, 1000 Hz -24.9552
+
+===============================================================================
+/home/user/R4N_Audit/src/ih1/tests/test_fx_batchB.cpp:275:
+TEST CASE:  Doppler: higher pitch while approaching, lower while receding
+
+/home/user/R4N_Audit/src/ih1/tests/test_fx_batchB.cpp:287: MESSAGE: approaching 1115.96 Hz, receding 884.044 Hz
+
+===============================================================================
+/home/user/R4N_Audit/src/ih1/tests/test_fx_specific.cpp:101:
+TEST CASE:  Delay vs Tape Echo: changing time keeps pitch (Delay) but bends it (Tape Echo)
+
+/home/user/R4N_Audit/src/ih1/tests/test_fx_specific.cpp:118: MESSAGE: after time change: delay 1000.18 Hz, tape 1999.82 Hz
+
+===============================================================================
+/home/user/R4N_Audit/src/ih1/tests/test_fx_specific.cpp:155:
+TEST CASE:  Reverb: measured RT60 follows Decay for FDN and Plate modes
+
+/home/user/R4N_Audit/src/ih1/tests/test_fx_specific.cpp:166: MESSAGE: mode 1 decay 1 -> measured RT60 0.922375
+  logged: mode := 1
+          decay := 1
+
+/home/user/R4N_Audit/src/ih1/tests/test_fx_specific.cpp:166: MESSAGE: mode 1 decay 3 -> measured RT60 2.71494
+  logged: mode := 1
+          decay := 3
+
+/home/user/R4N_Audit/src/ih1/tests/test_fx_specific.cpp:166: MESSAGE: mode 2 decay 1 -> measured RT60 1.18725
+  logged: mode := 2
+          decay := 1
+
+/home/user/R4N_Audit/src/ih1/tests/test_fx_specific.cpp:166: MESSAGE: mode 2 decay 3 -> measured RT60 2.95619
+  logged: mode := 2
+          decay := 3
+
+/home/user/R4N_Audit/src/ih1/tests/test_fx_specific.cpp:166: MESSAGE: mode 0 decay 1 -> measured RT60 0.911687
+  logged: mode := 0
+          decay := 1
+
+/home/user/R4N_Audit/src/ih1/tests/test_fx_specific.cpp:166: MESSAGE: mode 0 decay 3 -> measured RT60 2.723
+  logged: mode := 0
+          decay := 3
+
+===============================================================================
+/home/user/R4N_Audit/src/ih1/tests/test_fx_specific.cpp:196:
+TEST CASE:  Reverse Delay plays a rising swell backwards (falling)
+
+/home/user/R4N_Audit/src/ih1/tests/test_fx_specific.cpp:205: MESSAGE: reversed chunk start -4.49329 dB, end -18.5681 dB
+
+===============================================================================
+/home/user/R4N_Audit/src/ih1/tests/test_fx_specific.cpp:263:
+TEST CASE:  Pitch Shift: +12 st doubles the frequency; Formant Shift moves timbre but not pitch
+
+/home/user/R4N_Audit/src/ih1/tests/test_fx_specific.cpp:281: MESSAGE: centroid up 1326.75 Hz, down 908.347 Hz
+
+===============================================================================
+/home/user/R4N_Audit/src/ih1/tests/test_fx_specific.cpp:359:
+TEST CASE:  Saturation: drive adds harmonics, oversampling keeps aliasing low, auto-gain holds level
+
+/home/user/R4N_Audit/src/ih1/tests/test_fx_specific.cpp:374: MESSAGE: hard clip +24 dB @4999 Hz: largest alias -51.423 dBc
+
+===============================================================================
+/home/user/R4N_Audit/src/ih1/tests/test_presets.cpp:167:
+TEST CASE:  factory audit: every preset on drums, a pad and a voice -- sane loudness, no clipping, mono-safe, deterministic
+
+/home/user/R4N_Audit/src/ih1/tests/test_presets.cpp:224: MESSAGE: factory audit level range: -22 .. 7 dB relative to the source
+
+===============================================================================
+/home/user/R4N_Audit/src/ih1/tests/test_presets.cpp:251:
+TEST CASE:  V4 factory bank: at least two-thirds of the creative (non-utility, non-musical) presets are transformative
+
+/home/user/R4N_Audit/src/ih1/tests/test_presets.cpp:270: MESSAGE: 89 of 130 creative presets transformative; not: v4.pocket_archaeology v4.ghost_break v4.velvet_fragments v4.sampler_jigsaw v4.attack_ghosts v4.sustain_engine r3.tape_stop_bars v4.pocket_swing v4.reverse_roll v4.clave_machine v4.irregular_heart v4.backspin_cascade v4.crystal_stairs v4.fifth_cascade v4.descent v4.hollow_harmonics v4.octave_shadow v4.climbing_taps v4.formant_morph ht.fifth_resonance v4.graft_memory v4.cross_talk v4.echo_imprint v4.prism_delay cd.lofi_sampler g3.alias_grinder g3.splinter_hits g3.bitrot_echo v4.vinyl_ghost v4.friction_drive v4.grit_imprint v4.cassette_choir v4.dirty_room v4.monolith v4.reverse_dawn v4.trailer_hit v4.resonant_sky v4.underworld v4.modal_rebuild v4.graft_cascade v4.texture_reactor 
+
+===============================================================================
+/home/user/R4N_Audit/src/ih1/tests/test_v4.cpp:411:
+TEST CASE:  V4 P1.5 / V5 P8: every factory preset's macros (authored or combination) stay safe at their extremes
+
+/home/user/R4N_Audit/src/ih1/tests/test_v4.cpp:433: MESSAGE: 98 presets with macros
+
+===============================================================================
+/home/user/R4N_Audit/src/ih1/tests/test_v5.cpp:369:
+TEST CASE:  V5 macros: eligible combinations get their own named, audible, bounded, monotonic macros
+
+/home/user/R4N_Audit/src/ih1/tests/test_v5.cpp:391: MESSAGE: Drum Bus -> Impact: Transient Shaper Attack +50, Drum Crush Blend +30 | Body: Transient Shaper Sustain +45, Drum Crush Body +4 | Dirt: Drum Crush Drive +12, Drum Crush React +40 | 
+  logged: cname := Drum Bus
+
+/home/user/R4N_Audit/src/ih1/tests/test_v5.cpp:391: MESSAGE: Pulse into Echo -> Pulse: Pulse Shaper Depth +35, Delay Mix +20 | Swing: Pulse Shaper Swing +45, Pulse Shaper Chance -35 | Echo Motion: Delay Movement +40, Delay Feedback +30 | 
+  logged: cname := Pulse into Echo
+
+/home/user/R4N_Audit/src/ih1/tests/test_v5.cpp:391: MESSAGE: Groove Room -> Groove: Glitch Scatter Repeat +30, Glitch Scatter Jump +25 | Room: Drum Space Size +35, Drum Space Mix +30 | 
+  logged: cname := Groove Room
+
+/home/user/R4N_Audit/src/ih1/tests/test_v5.cpp:391: MESSAGE: Granular Space -> Scatter: Granular Cloud Pitch Scatter +40, Granular Cloud Spray +600 | Cloud: Granular Cloud Density +25, Reverb Mix +30 | 
+  logged: cname := Granular Space
+
+/home/user/R4N_Audit/src/ih1/tests/test_v5.cpp:391: MESSAGE: Dub Wear -> Wear: Degrade Sample Rate -5000, Tape Echo Saturation +40 | Dub: Tape Echo Mix +20, Tape Echo Intensity +30 | 
+  logged: cname := Dub Wear
+
+/home/user/R4N_Audit/src/ih1/tests/test_v5.cpp:391: MESSAGE: Pitch Halo -> Halo: Pitch Shift Mix +30, Shimmer Mix +25, Shimmer Shimmer +30 | Decay: Pitch Shift Feedback +25, Shimmer Decay +5 | 
+  logged: cname := Pitch Halo
+
+/home/user/R4N_Audit/src/ih1/tests/test_v5.cpp:391: MESSAGE: Resonant Space -> Ring: Modal Resonator Decay +4, Modal Resonator Brightness +30, Cloud Chamber Decay +6 | Strike: Modal Resonator Mix +30, Cloud Chamber Mix +30 | 
+  logged: cname := Resonant Space
+
+/home/user/R4N_Audit/src/ih1/tests/test_v5.cpp:391: MESSAGE: Spectral Blur -> Blur: Spectral Smear Smear +35, Spectral Smear Time Smear +35 | Space: Reverb Mix +30, Reverb Decay +4 | 
+  logged: cname := Spectral Blur
+
+/home/user/R4N_Audit/src/ih1/tests/test_v5.cpp:391: MESSAGE: Atmosphere -> Bloom: Reverb Mix +30, Delay Mix +20 | Decay: Reverb Decay +4, Delay Feedback +30 | Drift: Reverb Modulation +40, Delay Movement +40 | 
+  logged: cname := Atmosphere
+
+/home/user/R4N_Audit/src/ih1/tests/test_v5.cpp:391: MESSAGE: Moving Space -> Drift: Chorus Depth +35, Cloud Chamber Drift +45 | Bloom: Cloud Chamber Mix +30, Cloud Chamber Bloom +45 | 
+  logged: cname := Moving Space
+
+/home/user/R4N_Audit/src/ih1/tests/test_v5.cpp:391: MESSAGE: Deep Space -> Bloom: Reflection Sculptor Mix +30, Reflection Sculptor Time +120, Cloud Chamber Mix +30, Cloud Chamber Bloom +45 | Drift: Reflection Sculptor Motion +50, Cloud Chamber Drift +45 | 
+  logged: cname := Deep Space
+
+===============================================================================
+/home/user/R4N_Audit/src/ih1/tests/test_v5.cpp:522:
+TEST CASE:  V5 bank: counts, metadata, and no near-duplicates
+
+/home/user/R4N_Audit/src/ih1/tests/test_v5.cpp:540: MESSAGE: 246 factory presets, 98 new in V5: 21 atmosphere, 26 drums, 23 tremolo / volume shaping
+
+===============================================================================
+/home/user/R4N_Audit/src/ih1/tests/test_v5.cpp:571:
+TEST CASE:  V5 bank: every macro of every preset (authored or combination) audibly changes the sound on its own
+
+/home/user/R4N_Audit/src/ih1/tests/test_v5.cpp:596: MESSAGE: 202 macros checked; inaudible: none
+
+===============================================================================
+/home/user/R4N_Audit/src/ih1/tests/test_v5_visual.cpp:93:
+TEST CASE:  V5 FX tree: adaptive accumulation cuts the frame-to-frame noise of a calm field
+
+/home/user/R4N_Audit/src/ih1/tests/test_v5_visual.cpp:119: MESSAGE: frame-to-frame noise V4 -20.7727 dB, V5 calm -28.8891 dB (relative to the image)
+
+===============================================================================
+/home/user/R4N_Audit/src/ih1/tests/test_v6.cpp:116:
+TEST CASE:  V6 Whisper: a pitched voice becomes breath (no harmonic comb) at the same level; Whisper 0 % keeps the pitch
+
+/home/user/R4N_Audit/src/ih1/tests/test_v6.cpp:129: MESSAGE: whisper level vs input: 0.0263196 dB; 0 %: -9.75799e-05
+
+===============================================================================
+/home/user/R4N_Audit/src/ih1/tests/test_v6.cpp:182:
+TEST CASE:  V6 vocal bank: coverage, metadata, every preset audibly transforms a voice, safely
+
+/home/user/R4N_Audit/src/ih1/tests/test_v6.cpp:218: MESSAGE: 37 V6 vocal presets: 13 transformative, 6 moderate on a vocal phrase. v6.lead_polish Subtle 1 dB; v6.bright_pop_lead Transformative -2 dB; v6.warm_tape_lead Subtle 1 dB; v6.close_confession Subtle -3 dB; v6.slapback_booth Subtle 0 dB; v6.breath_double Subtle -6 dB; v6.wide_double Moderate -2 dB; v6.micro_stack Subtle -5 dB; v6.octave_wall Subtle -1 dB; v6.thirds_choir Moderate 0 dB; v6.cathedral_choir Subtle 2 dB; v6.fifth_angels Subtle 0 dB; v6.midi_choir Subtle 1 dB; v6.ether_veil Subtle -1 dB; v6.dream_halo Subtle 0 dB; v6.distant_choir Transformative -1 dB; v6.reverse_vox_swell Subtle 0 dB; v6.falling_throw Subtle 0 dB; v6.last_word_echo Subtle -1 dB; v6.rising_throw Subtle 1 dB; v6.vowel_cloud Subtle 0 dB; v6.held_exhale Moderate 0 dB; v6.syllable_stutter Moderate -1 dB; v6.vox_chop_glitch Transformative -1 dB; v6.reverse_chop Moderate 0 dB; v6.talkbox_funk Transformative -2 dB; v6.vowel_sequencer Transformative 0 dB; v6.giant_mouth Transformative -5 dB; v6.tiny_mouth Transformative -1 dB; v6.robot_monotone Transformative 1 dB; v6.stepped_robot Transformative -2 dB; v6.compu_voice Moderate -5 dB; v6.megaphone_riot Transformative 2 dB; v6.industrial_scream Transformative -3 dB; v6.ghost_whisper Transformative -1 dB; v6.radio_voice Transformative 0 dB; v6.adlib_spiral Subtle -3 dB; 
+
+===============================================================================
+[doctest] test cases:      183 |      183 passed | 0 failed | 0 skipped
+[doctest] assertions: 30341343 | 30341343 passed | 0 failed |
+[doctest] Status: SUCCESS!

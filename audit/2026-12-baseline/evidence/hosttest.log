@@ -1,0 +1,86 @@
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+[ OK ] plug-in loads from /home/user/R4N_Audit/work/build/ih1/plugin/IH1_artefacts/Release/VST3/IH1.vst3
+[ OK ] name is IH1
+[ OK ] accepts MIDI (Harmony MIDI mode)
+[ OK ] exports the fixed IH1 host parameters (plus JUCE's hidden MIDI-CC proxies: 2100 total)
+[ OK ] has main input and output buses
+[ OK ] empty chain @44100 Hz / 32 finite and bounded
+[ OK ] empty chain @44100 Hz / 64 finite and bounded
+[ OK ] empty chain @44100 Hz / 256 finite and bounded
+[ OK ] empty chain @44100 Hz / 1024 finite and bounded
+[ OK ] empty chain @48000 Hz / 32 finite and bounded
+[ OK ] empty chain @48000 Hz / 64 finite and bounded
+[ OK ] empty chain @48000 Hz / 256 finite and bounded
+[ OK ] empty chain @48000 Hz / 1024 finite and bounded
+[ OK ] empty chain @88200 Hz / 32 finite and bounded
+[ OK ] empty chain @88200 Hz / 64 finite and bounded
+[ OK ] empty chain @88200 Hz / 256 finite and bounded
+[ OK ] empty chain @88200 Hz / 1024 finite and bounded
+[ OK ] empty chain @96000 Hz / 32 finite and bounded
+[ OK ] empty chain @96000 Hz / 64 finite and bounded
+[ OK ] empty chain @96000 Hz / 256 finite and bounded
+[ OK ] empty chain @96000 Hz / 1024 finite and bounded
+[ OK ] empty chain @192000 Hz / 32 finite and bounded
+[ OK ] empty chain @192000 Hz / 64 finite and bounded
+[ OK ] empty chain @192000 Hz / 256 finite and bounded
+[ OK ] empty chain @192000 Hz / 1024 finite and bounded
+[ OK ] committed chain loaded through the VST3 state path
+[ OK ] latency reported after loading a chain with Harmony (2071 samples)
+[ OK ] chain + automation storm, block 512: finite and bounded (peak 0.611)
+[ OK ] chain + automation storm, block 17: finite and bounded (peak 0.332)
+[ OK ] chain + automation storm, block 1: finite and bounded (peak 0.359)
+[ OK ] chain + automation storm, block 300: finite and bounded (peak 0.545)
+[ OK ] +24 dB in and out: output held at the safety ceiling (peak 0.944)
+[ OK ] silence in -> silence out after tails (0.0000000)
+[ OK ] exposes a bypass parameter
+[ OK ] bypassed output equals input delayed by latency (err 0.0000858)
+[ OK ] chain 0, latency mode 0: host-reported 2327 samples == measured 2327
+[ OK ] chain 0, latency mode 1: host-reported 517 samples == measured 517
+[ OK ] chain 0, latency mode 2: host-reported 512 samples == measured 512
+[ OK ] Zero requested with Harmony in the chain: the real latency is still reported (512)
+[ OK ] chain 1, latency mode 0: host-reported 46 samples == measured 46
+[ OK ] chain 1, latency mode 1: host-reported 10 samples == measured 10
+[ OK ] chain 1, latency mode 2: host-reported 0 samples == measured 0
+[ OK ] Zero Latency chain: reports 0 and the processed impulse arrives at +1
+[ OK ] fresh instance restored the committed chain
+[ OK ] state blob round-trips exactly (17121 bytes)
+[ OK ] two instances restored from the same state produce identical audio (max diff 0.000000000)
+[ OK ] restored instance reports the same latency
+[ OK ] malformed state leaves the current state untouched
+[ OK ] still processes after malformed state
+[ OK ] 5 create / prepare / re-prepare / destroy cycles
+[ OK ] editor opens in a host window
+[ OK ] first-run editor size 1177 x 900 matches the default for this display (1177 x 900)
+[ OK ] 320 host resizes (24.0 s) and 5 close/reopen cycles survived
+[ OK ] editor settles at a requested in-range size (1700 x 1000)
+[ OK ] audio kept processing, finite, throughout (5317 blocks)
+[ OK ] 8 quick editor open / close cycles
+
+PASSED: 0 failure(s)

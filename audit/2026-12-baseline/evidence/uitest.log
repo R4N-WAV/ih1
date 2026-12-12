@@ -1,0 +1,101 @@
+[ OK ] opens at the default size for this display: 1500 x 900 (expected 1500 x 900)
+[ OK ] fresh instance: nothing staged (carousel reads None)
+[ OK ] no settings panel while nothing is staged
+[ OK ] right-click on the carousel opens the FX list
+[ OK ] the list opens beside the pointer
+[ OK ] the list shows None + 9 categories holding all 67 effects
+[ OK ] None is the first row of the right-click list
+[ OK ] opening the list stages nothing
+[ OK ] Escape closes the list without staging
+[ OK ] hovering a category opens its submenu
+[ OK ] the submenu sits beside its parent list
+[ OK ] moving diagonally into the submenu never dismisses or switches it
+[ OK ] choosing Reverb stages Reverb
+[ OK ] ...and never commits
+[ OK ] the settings panel appears once an effect is staged
+[ OK ] choosing None un-stages the effect (carousel reads None)
+[ OK ] ...and hides the settings panel
+[ OK ] ...and keeps Reverb's cached draft
+[ OK ] rapid None selections stay on None and close the list
+[ OK ] resting on another category switches the submenu
+[ OK ] Left closes only the submenu
+[ OK ] Escape closes the menu; nothing changed
+[ OK ] an outside click cancels the list and never clicks through to COMMIT
+[ OK ] the list stays inside the window near its edges
+[ OK ] a submenu opened near the edge stays inside the window
+[ OK ] keyboard: Down, Right, Enter stages an entry from the submenu
+[ OK ] Reverb's Space selector is an IH1 dropdown
+[ OK ] dropdown: clicked item 0 -> model 0, shown 0
+[ OK ] dropdown: clicked item 3 -> model 3, shown 3
+[ OK ] dropdown: clicked item 6 -> model 6, shown 6
+[ OK ] dropdown: clicked item 6 -> model 6, shown 6
+[ OK ] dropdown: clicked item 0 -> model 0, shown 0
+[ OK ] dropdown: 35 / 35 selections applied exactly the clicked item
+[ OK ] Escape and outside clicks cancel without changing the value
+[ OK ] the dropdown stays open after it opens (no instant dismissal)
+[ OK ] press, drag onto an item, release: selects it
+[ OK ] segmented selector applies the clicked option
+[ OK ] small wheel deltas accumulate into one step
+[ OK ] wheel over the carousel does nothing while a list is open
+[ OK ] wheel over the settings panel never changes the staged effect
+[ OK ] COMMIT adds one instance and the carousel stays on the effect (V5)
+[ OK ] ...the settings panel stays visible
+[ OK ] ...and the fresh copy is muted (standby), so the committed one is heard once
+[ OK ] ...the carousel stays usable; COMMIT waits for an audition (no silent double commit)
+[ OK ] ...touching a control ends standby (MUTE off)
+[ OK ] three committed instances (one duplicate)
+[ OK ] dropping on DELETE asks for confirmation
+[ OK ] ...and has not deleted anything yet
+[ OK ] Escape cancels the delete
+[ OK ] dropping elsewhere never deletes
+[ OK ] Delete removes exactly the dragged duplicate
+[ OK ] dragging along the strip reorders the audio chain
+[ OK ] V4: clicking a committed FX name bypasses exactly that instance (label greyed)
+[ OK ] V4: ...without changing its committed settings
+[ OK ] V4: a second click enables it again with the same settings
+[ OK ] V4: from None the wheel steps to the next entry
+[ OK ] V4: scrolling back lands on None (no staged FX, settings hidden)
+[ OK ] V4: scrolling up from None continues to the previous (last) entry
+[ OK ] V4: and down again lands on None
+[ OK ] V4: rapid wheel steps: the carousel always shows the staged state (12/12)
+[ OK ] browser lists every factory preset (246)
+[ OK ] next walks the whole list in order and wraps to the start
+[ OK ] previous wraps to the end
+[ OK ] a freshly loaded preset is not marked modified
+[ OK ] committing on top of a preset marks it modified
+[ OK ] a malformed preset file is rejected; the chain is untouched ()
+[ OK ] preset arrows: 120 rapid clicks (incl. double-clicks, zone edges) -> 120 exact single steps
+[ OK ] every press was handled (120)
+[ OK ] preset arrow with an FX staged (and SOLO on): wheel None, settings hidden, SOLO off (10/10)
+[ OK ] loading from the browser path lands on None (5/5)
+[ OK ] the staged Saturation draft is still cached after preset changes
+[ OK ] Init loads
+[ OK ] Init: empty chain and None
+[ OK ] Init: drafts back to defaults
+[ OK ] Init: output gain back to 0 dB
+[ OK ] Init is pinned first in the preset list
+[ OK ] the chain options (...) offer Clear FX Chain, which asks first
+[ OK ] ...and nothing is cleared yet
+[ OK ] Cancel leaves the chain untouched
+[ OK ] Escape leaves the chain untouched
+[ OK ] clicking outside leaves the chain untouched
+[ OK ] the destructive action is labelled Clear Chain
+[ OK ] Clear Chain removes every committed FX (duplicates included)
+[ OK ] ...and keeps the staged FX and its settings
+[ OK ] rapid open / cancel leaves no dialog behind
+[ OK ] Zero Latency: host latency 279 -> 0 samples
+[ OK ] a chain with Harmony names it as the reason: "Zero latency unavailable: Harmony needs 512 samples"
+[ OK ] Sync on: the free Time knob is disabled
+[ OK ] ...and ignores drags and the wheel (value kept: 375)
+[ OK ] ...and its tooltip says why
+[ OK ] the Division selector stays active
+[ OK ] Sync off: Time is active again with its kept value
+[ OK ] every Delay control, advanced included, is visible without any toggle
+[ OK ] MUTE: carousel, every control, COMMIT and RESET are greyed and inactive
+[ OK ] unmuting restores the column
+[ OK ] V6: a factory preset with macros exists
+[ OK ] V6 P0: preset recall + macro / staged-control tweaks + right-click FX list, 25 rounds: list correct every time (25)
+[ OK ] ...and the session is still usable
+[ OK ] closing the editor with a list open, then reopening, is safe
+
+PASSED: 0 failure(s)
